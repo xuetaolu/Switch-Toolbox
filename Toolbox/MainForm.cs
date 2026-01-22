@@ -1769,5 +1769,112 @@ namespace Toolbox
 
             Process.Start("explorer.exe", userDir);
         }
+
+        private void batchExportAnimBfskaToolStripMenuItem_Click(object sender, EventArgs e) => BatchExportAnimations(".bfska");
+        private void batchExportAnimAnimToolStripMenuItem_Click(object sender, EventArgs e) => BatchExportAnimations(".anim");
+        private void batchExportAnimSeanimToolStripMenuItem_Click(object sender, EventArgs e) => BatchExportAnimations(".seanim");
+        private void batchExportAnimSmdToolStripMenuItem_Click(object sender, EventArgs e) => BatchExportAnimations(".smd");
+        private void batchExportAnimChr0ToolStripMenuItem_Click(object sender, EventArgs e) => BatchExportAnimations(".chr0");
+
+        private void BatchExportAnimations(string extension)
+        {
+            OpenFileDialog ofd = new OpenFileDialog();
+            ofd.Multiselect = true;
+
+            if (ofd.ShowDialog() != DialogResult.OK)
+                return;
+
+            FolderSelectDialog folderDlg = new FolderSelectDialog();
+            if (folderDlg.ShowDialog() != DialogResult.OK)
+                return;
+
+            failedFiles = new List<string>();
+            string outputFolder = folderDlg.SelectedPath;
+
+            foreach (var file in ofd.FileNames)
+            {
+                IFileFormat fileFormat = null;
+                try
+                {
+                    fileFormat = STFileLoader.OpenFileFormat(file);
+                }
+                catch (Exception ex)
+                {
+                    failedFiles.Add($"{file} \n Error:\n {ex} \n");
+                    continue;
+                }
+
+                SearchAnimations(fileFormat, extension, outputFolder, Path.GetFileNameWithoutExtension(file));
+                fileFormat?.Unload();
+            }
+
+            if (failedFiles.Count > 0)
+            {
+                string detailList = string.Join("\n", failedFiles);
+                STErrorDialog.Show("Some files failed to export! See detail list of failed files.", "Switch Toolbox", detailList);
+            }
+            else
+                MessageBox.Show("Animations exported successfully!");
+        }
+
+        private void SearchAnimations(IFileFormat fileFormat, string extension, string outputFolder, string rootFileName)
+        {
+            if (fileFormat == null) return;
+
+            if (fileFormat is IArchiveFile archiveFile)
+            {
+                foreach (var file in archiveFile.Files)
+                {
+                    try
+                    {
+                        SearchAnimations(file.OpenFile(), extension, outputFolder, rootFileName);
+                    }
+                    catch (Exception ex)
+                    {
+                        failedFiles.Add($"{file.FileName} \n Error:\n {ex} \n");
+                    }
+                }
+            }
+            else if (fileFormat is BFRES bfres)
+            {
+                string subFolder = Path.Combine(outputFolder, rootFileName);
+
+                foreach (var group in bfres.BFRESRender.models)
+                {
+                    // Need skeleton for some export formats
+                }
+
+                foreach (TreeNode node in ((TreeNode)bfres).Nodes)
+                {
+                    if (node is BFRESAnimFolder animFolder)
+                    {
+                        foreach (TreeNode animTypeNode in animFolder.Nodes)
+                        {
+                            if (animTypeNode is BFRESGroupNode groupNode && groupNode.Text == "Skeletal Animations")
+                            {
+                                if (groupNode.Nodes.Count > 0 && !Directory.Exists(subFolder))
+                                    Directory.CreateDirectory(subFolder);
+
+                                foreach (TreeNode animNode in groupNode.Nodes)
+                                {
+                                    if (animNode is FSKA fska)
+                                    {
+                                        try
+                                        {
+                                            string animPath = Path.Combine(subFolder, fska.Text + extension);
+                                            fska.Export(animPath);
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            failedFiles.Add($"{fska.Text} \n Error:\n {ex} \n");
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }

@@ -50,6 +50,12 @@
             this.batchReplaceFTPToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.batchRenameBNTXToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.batchReplaceTXTGToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.batchExportAnimationsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.batchExportAnimBfskaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.batchExportAnimAnimToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.batchExportAnimSeanimToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.batchExportAnimSmdToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.batchExportAnimChr0ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.experimentalToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.windowsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.cascadeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -196,6 +202,7 @@
             this.hashCalculatorToolStripMenuItem,
             this.batchExportTexturesAllSupportedFormatsToolStripMenuItem,
             this.batchExportModelsToolStripMenuItem,
+            this.batchExportAnimationsToolStripMenuItem,
             this.batchReplaceFTPToolStripMenuItem,
             this.batchReplaceTXTGToolStripMenuItem,
             this.batchRenameBNTXToolStripMenuItem,});
@@ -257,7 +264,54 @@
             this.batchRenameBNTXToolStripMenuItem.Size = new System.Drawing.Size(316, 22);
             this.batchRenameBNTXToolStripMenuItem.Text = "Batch Rename BNTX from Filename";
             this.batchRenameBNTXToolStripMenuItem.Click += new System.EventHandler(this.batchRenameBNTXToolStripMenuItem_Click);
-            // 
+            //
+            // batchExportAnimationsToolStripMenuItem
+            //
+            this.batchExportAnimationsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.batchExportAnimBfskaToolStripMenuItem,
+            this.batchExportAnimAnimToolStripMenuItem,
+            this.batchExportAnimSeanimToolStripMenuItem,
+            this.batchExportAnimSmdToolStripMenuItem,
+            this.batchExportAnimChr0ToolStripMenuItem});
+            this.batchExportAnimationsToolStripMenuItem.Name = "batchExportAnimationsToolStripMenuItem";
+            this.batchExportAnimationsToolStripMenuItem.Size = new System.Drawing.Size(316, 22);
+            this.batchExportAnimationsToolStripMenuItem.Text = "Batch Export Animations";
+            //
+            // batchExportAnimBfskaToolStripMenuItem
+            //
+            this.batchExportAnimBfskaToolStripMenuItem.Name = "batchExportAnimBfskaToolStripMenuItem";
+            this.batchExportAnimBfskaToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.batchExportAnimBfskaToolStripMenuItem.Text = "bfska (Bfres Skeletal Animation)";
+            this.batchExportAnimBfskaToolStripMenuItem.Click += new System.EventHandler(this.batchExportAnimBfskaToolStripMenuItem_Click);
+            //
+            // batchExportAnimAnimToolStripMenuItem
+            //
+            this.batchExportAnimAnimToolStripMenuItem.Name = "batchExportAnimAnimToolStripMenuItem";
+            this.batchExportAnimAnimToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.batchExportAnimAnimToolStripMenuItem.Text = "anim (Maya Animation)";
+            this.batchExportAnimAnimToolStripMenuItem.Click += new System.EventHandler(this.batchExportAnimAnimToolStripMenuItem_Click);
+            //
+            // batchExportAnimSeanimToolStripMenuItem
+            //
+            this.batchExportAnimSeanimToolStripMenuItem.Name = "batchExportAnimSeanimToolStripMenuItem";
+            this.batchExportAnimSeanimToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.batchExportAnimSeanimToolStripMenuItem.Text = "seanim (SE Animation)";
+            this.batchExportAnimSeanimToolStripMenuItem.Click += new System.EventHandler(this.batchExportAnimSeanimToolStripMenuItem_Click);
+            //
+            // batchExportAnimSmdToolStripMenuItem
+            //
+            this.batchExportAnimSmdToolStripMenuItem.Name = "batchExportAnimSmdToolStripMenuItem";
+            this.batchExportAnimSmdToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.batchExportAnimSmdToolStripMenuItem.Text = "smd (Source Model Animation)";
+            this.batchExportAnimSmdToolStripMenuItem.Click += new System.EventHandler(this.batchExportAnimSmdToolStripMenuItem_Click);
+            //
+            // batchExportAnimChr0ToolStripMenuItem
+            //
+            this.batchExportAnimChr0ToolStripMenuItem.Name = "batchExportAnimChr0ToolStripMenuItem";
+            this.batchExportAnimChr0ToolStripMenuItem.Size = new System.Drawing.Size(230, 22);
+            this.batchExportAnimChr0ToolStripMenuItem.Text = "chr0 (CHR0 Animation)";
+            this.batchExportAnimChr0ToolStripMenuItem.Click += new System.EventHandler(this.batchExportAnimChr0ToolStripMenuItem_Click);
+            //
             // experimentalToolStripMenuItem
             // 
             this.experimentalToolStripMenuItem.Name = "experimentalToolStripMenuItem";
@@ -622,5 +676,11 @@
         private System.Windows.Forms.ToolStripMenuItem batchRenameBNTXToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem donateToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem openUserFolderToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem batchExportAnimationsToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem batchExportAnimBfskaToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem batchExportAnimAnimToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem batchExportAnimSeanimToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem batchExportAnimSmdToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem batchExportAnimChr0ToolStripMenuItem;
     }
 }
